@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FinTrust SIP Reminder</title>
+
+<style>
+body{
+  font-family: Arial, sans-serif;
+  background:#f4f6f8;
+  margin:0;
+  padding:20px;
+}
+
+.container{
+  max-width:450px;
+  margin:auto;
+  background:#fff;
+  padding:20px;
+  border-radius:12px;
+  box-shadow:0 5px 15px rgba(0,0,0,0.08);
+}
+
+h2{
+  text-align:center;
+  margin-bottom:20px;
+}
+
+input{
+  width:100%;
+  height:44px;
+  margin-bottom:12px;
+  padding:8px;
+  font-size:16px;
+  border-radius:8px;
+  border:1px solid #ccc;
+}
+
+button{
+  width:100%;
+  height:45px;
+  border:none;
+  border-radius:8px;
+  font-size:16px;
+  margin-top:10px;
+  cursor:pointer;
+}
+
+.generate{
+  background:#0aa06e;
+  color:white;
+}
+
+.whatsapp{
+  background:#25D366;
+  color:white;
+}
+
+.reset{
+  background:#ccc;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>FinTrust SIP Auto Reminder</h2>
+
+<input type="text" id="name" placeholder="Investor Name" required>
+<input type="email" id="email" placeholder="Investor Email" required>
+<input type="text" id="mobile" placeholder="Investor WhatsApp (91XXXXXXXXXX)" required>
+<input type="text" id="scheme" placeholder="AMC Scheme Name (Example: HDFC Flexi Cap Fund)" required>
+<input type="number" id="amount" placeholder="Monthly SIP Amount" required>
+<input type="date" id="sipDate" required>
+
+<button class="generate" onclick="generateReminder()">Generate Calendar Reminder</button>
+<button class="whatsapp" onclick="sendWhatsApp()">Send WhatsApp Reminder</button>
+<button class="reset" onclick="resetForm()">Reset</button>
+
+</div>
+
+<script>
+
+const rupee = "\u20B9";
+
+function generateReminder(){
+
+  const name = document.getElementById("name").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const scheme = document.getElementById("scheme").value.trim();
+  const amount = document.getElementById("amount").value.trim();
+  const sipDateInput = document.getElementById("sipDate").value;
+
+  if(!name || !email || !scheme || !amount || !sipDateInput){
+    alert("Please fill all fields");
+    return;
+  }
+
+  const selectedDate = new Date(sipDateInput);
+
+  const year = selectedDate.getFullYear();
+  const month = ("0" + (selectedDate.getMonth()+1)).slice(-2);
+  const day = ("0" + selectedDate.getDate()).slice(-2);
+
+  const startDate = year + month + day;
+
+  const title = scheme + " - SIP " + rupee + amount;
+
+  const detailsText =
+  "Dear " + name + ",\n\n" +
+  "This is your monthly SIP reminder.\n\n" +
+  "Scheme: " + scheme + "\n" +
+  "Amount: " + rupee + amount + "\n" +
+  "Date: " + sipDateInput + "\n\n" +
+  "Advisor:\nFinTrust MF Distribution\n" +
+  "Delta Tower Complex, Ground floor,\n" +
+  "Thana, Kannur-670012\n" +
+  "Mob: 8590858767";
+
+  const calendarUrl =
+    "https://calendar.google.com/calendar/render?action=TEMPLATE" +
+    "&text=" + encodeURIComponent(title) +
+    "&details=" + encodeURIComponent(detailsText) +
+    "&dates=" + startDate + "T090000/" + startDate + "T100000" +
+    "&recur=RRULE:FREQ=MONTHLY" +
+    "&add=" + encodeURIComponent(email) +
+    "&trp=false";
+
+  window.open(calendarUrl, "_blank");
+}
+
+function sendWhatsApp(){
+
+  const name = document.getElementById("name").value.trim();
+  const mobile = document.getElementById("mobile").value.trim();
+  const scheme = document.getElementById("scheme").value.trim();
+  const amount = document.getElementById("amount").value.trim();
+  const sipDate = document.getElementById("sipDate").value;
+
+  if(!name || !mobile || !scheme || !amount || !sipDate){
+    alert("Please fill all fields");
+    return;
+  }
+
+  const message =
+  "Dear " + name + ",\n\n" +
+  "Reminder for your SIP:\n\n" +
+  "Scheme: " + scheme + "\n" +
+  "Amount: " + rupee + amount + "\n" +
+  "Due Date: " + sipDate + "\n\n" +
+  "FinTrust MF Distribution\n" +
+  "Delta Tower Complex, Ground floor,\n" +
+  "Thana, Kannur-670012\n" +
+  "Mob: 8590858767";
+
+  const whatsappUrl =
+    "https://wa.me/" + mobile + "?text=" + encodeURIComponent(message);
+
+  window.open(whatsappUrl, "_blank");
+}
+
+function resetForm(){
+  document.getElementById("name").value="";
+  document.getElementById("email").value="";
+  document.getElementById("mobile").value="";
+  document.getElementById("scheme").value="";
+  document.getElementById("amount").value="";
+  document.getElementById("sipDate").value="";
+}
+
+</script>
+
+</body>
+</html>
